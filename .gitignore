@@ -1,11 +1,14 @@
-# Frontend
-Frontend/node_modules/
+# Dependencies
+**/node_modules/
+
+# Environment variables and secrets
+**/.env
+
+# Frontend build files
 Frontend/dist/
 
-# Backend
-Backend/node_modules/
-Backend/.env
-
-# General
-.DS_Store
+# Logs
 *.log
+
+# OS files
+.DS_Store
