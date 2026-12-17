@@ -1,0 +1,66 @@
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.transaction-info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.transaction-info p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.transaction-actions span {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.income {
+  color: #16a34a;
+}
+
+.expense {
+  color: #dc2626;
+}
+
+.transaction-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.transaction-actions button:hover {
+  background-color: #fecaca;
+}
+
+@media (max-width: 500px) {
+  .transaction-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transaction-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

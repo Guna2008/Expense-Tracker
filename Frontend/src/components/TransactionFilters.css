@@ -1,0 +1,35 @@
+
+.transaction-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.transaction-filters input,
+.transaction-filters select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 14px;
+}
+
+.transaction-filters input:focus,
+.transaction-filters select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+@media (max-width: 700px) {
+  .transaction-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .transaction-filters {
+    grid-template-columns: 1fr;
+  }
+}

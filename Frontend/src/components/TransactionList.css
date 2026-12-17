@@ -1,0 +1,21 @@
+
+.transaction-list {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transaction-list h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.empty-message {
+  padding: 24px;
+  text-align: center;
+  color: #6b7280;
+  background-color: white;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+}
