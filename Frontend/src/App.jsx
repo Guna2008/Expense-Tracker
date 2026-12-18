@@ -1,16 +1,17 @@
 
 import { useState } from 'react'
-
+import { Routes, Route } from 'react-router-dom'
 import Summary from './components/Summary'
 import TransactionForm from './components/TransactionForm'
 import TransactionFilters from './components/TransactionFilters'
 import TransactionList from './components/TransactionList'
-
+import Login from './pages/Login'
+import Register from './pages/Register'
 import './App.css'
 
-function App() {
-  const [transactions, setTransactions] = useState([])
+function Dashboard() {
 
+  const [transactions, setTransactions] = useState([])
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState("all")
   const [categoryFilter, setCategoryFilter] = useState("all")
@@ -93,6 +94,17 @@ function App() {
         />
       </main>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Register/>} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
   )
 }
 
