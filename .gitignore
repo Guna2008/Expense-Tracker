@@ -1,14 +1,6 @@
-# Dependencies
 **/node_modules/
-
-# Environment variables and secrets
 **/.env
-
-# Frontend build files
+**/.git-backup/
 Frontend/dist/
-
-# Logs
 *.log
-
-# OS files
 .DS_Store
