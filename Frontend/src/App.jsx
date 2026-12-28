@@ -8,6 +8,8 @@ import TransactionList from './components/TransactionList'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import ProtectedRoute from "./components/ProtectedRoute";
+import { Routes, Route, useNavigate } from "react-router-dom";
+import PublicRoute from './components/PublicRoute'
 import './App.css'
 
 function Dashboard() {
@@ -64,11 +66,21 @@ function Dashboard() {
       return new Date(a.date) - new Date(b.date)
     })
 
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login", { replace: true });
+  };  
+
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Expense Tracker</h1>
-        <p>Manage your income and expenses</p>
+        <div>
+          <h1>Expense Tracker</h1>
+          <p>Manage your income and expenses</p>
+        </div>
+         <button onClick={handleLogout}> Logout </button>
       </header>
 
       <main>
@@ -101,9 +113,9 @@ function Dashboard() {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Register/>} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<PublicRoute><Register/></PublicRoute>} />
+      <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
+      <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
       <Route path="/dashboard" element={<ProtectedRoute>  <Dashboard /> </ProtectedRoute>} />
     </Routes>
   )
