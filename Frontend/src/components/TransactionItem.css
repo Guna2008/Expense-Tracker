@@ -1,11 +1,10 @@
-
 .transaction-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   padding: 18px 20px;
-  background-color: white;
+  background: white;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   transition: box-shadow 0.2s ease;
@@ -15,7 +14,6 @@
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
-/* Transaction information */
 .transaction-info {
   min-width: 0;
 }
@@ -34,7 +32,6 @@
   font-size: 14px;
 }
 
-/* Amount and buttons */
 .transaction-actions {
   display: flex;
   align-items: center;
@@ -55,7 +52,6 @@
   color: #dc2626;
 }
 
-/* Action buttons */
 .transaction-actions button {
   padding: 8px 12px;
   border: none;
@@ -66,27 +62,24 @@
   transition: background 0.2s ease;
 }
 
-/* Edit */
-.transaction-actions button:first-of-type {
-  background-color: #dbeafe;
+.transaction-actions .edit-button {
+  background: #dbeafe;
   color: #1d4ed8;
 }
 
-.transaction-actions button:first-of-type:hover {
-  background-color: #bfdbfe;
+.transaction-actions .edit-button:hover {
+  background: #bfdbfe;
 }
 
-/* Delete */
-.transaction-actions button:last-of-type {
-  background-color: #fee2e2;
+.transaction-actions .delete-button {
+  background: #fee2e2;
   color: #b91c1c;
 }
 
-.transaction-actions button:last-of-type:hover {
-  background-color: #fecaca;
+.transaction-actions .delete-button:hover {
+  background: #fecaca;
 }
 
-/* Mobile */
 @media (max-width: 600px) {
   .transaction-item {
     align-items: flex-start;

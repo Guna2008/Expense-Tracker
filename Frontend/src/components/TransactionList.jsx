@@ -1,26 +1,27 @@
+import TransactionItem from "./TransactionItem";
+import "./TransactionList.css";
 
-import TransactionItem from './TransactionItem'
-import './TransactionList.css'
-
-function TransactionList({ transactions, onDeleteTransaction, onEditTransaction, }) {
+function TransactionList({ transactions, onDeleteTransaction, onEditTransaction }) {
   return (
-    <div className="transaction-list">
+    <section className="transaction-list">
       <h2>Transactions</h2>
 
       {transactions.length === 0 ? (
-        <p className="empty-message">No transactions yet.</p>
+        <p className="empty-message">
+          No transactions found. Add a transaction or adjust your filters.
+        </p>
       ) : (
-        transactions.map(transaction => (
+        transactions.map((transaction) => (
           <TransactionItem
-            key={transaction.id}
+            key={transaction._id}
             transaction={transaction}
             onDeleteTransaction={onDeleteTransaction}
             onEditTransaction={onEditTransaction}
           />
         ))
       )}
-    </div>
-  )
+    </section>
+  );
 }
 
-export default TransactionList
+export default TransactionList;

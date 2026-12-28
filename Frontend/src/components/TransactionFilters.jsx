@@ -1,5 +1,4 @@
-
-import './TransactionFilters.css'
+import "./TransactionFilters.css";
 
 function TransactionFilters({
   search,
@@ -9,30 +8,25 @@ function TransactionFilters({
   categoryFilter,
   setCategoryFilter,
   sortOrder,
-  setSortOrder
+  setSortOrder,
 }) {
   return (
     <div className="transaction-filters">
       <input
-        type="text"
+        type="search"
         placeholder="Search transactions..."
+        aria-label="Search transactions"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
 
-      <select
-        value={typeFilter}
-        onChange={(event) => setTypeFilter(event.target.value)}
-      >
+      <select aria-label="Filter by transaction type" value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}>
         <option value="all">All Transactions</option>
         <option value="income">Income</option>
         <option value="expense">Expenses</option>
       </select>
 
-      <select
-        value={categoryFilter}
-        onChange={(event) => setCategoryFilter(event.target.value)}
-      >
+      <select aria-label="Filter by category" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
         <option value="all">All Categories</option>
         <option value="Salary">Salary</option>
         <option value="Freelance">Freelance</option>
@@ -45,15 +39,12 @@ function TransactionFilters({
         <option value="Other">Other</option>
       </select>
 
-      <select
-        value={sortOrder}
-        onChange={(event) => setSortOrder(event.target.value)}
-      >
+      <select aria-label="Sort transactions by date" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
         <option value="newest">Newest First</option>
         <option value="oldest">Oldest First</option>
       </select>
     </div>
-  )
+  );
 }
 
-export default TransactionFilters
+export default TransactionFilters;

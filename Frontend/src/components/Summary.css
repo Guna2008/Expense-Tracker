@@ -1,4 +1,3 @@
-
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,7 +35,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Tablet */
+
 @media (max-width: 768px) {
   .summary {
     gap: 14px;
@@ -51,7 +50,7 @@
   }
 }
 
-/* Mobile */
+
 @media (max-width: 600px) {
   .summary {
     grid-template-columns: 1fr;

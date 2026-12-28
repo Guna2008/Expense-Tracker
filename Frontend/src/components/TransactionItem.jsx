@@ -1,42 +1,34 @@
+import formatCurrency from "../utils/formatCurrency";
+import "./TransactionItem.css";
 
-import formatCurrency from '../utils/formatCurrency'
-import './TransactionItem.css'
+function TransactionItem({ transaction, onDeleteTransaction, onEditTransaction }) {
+  const formattedDate = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(transaction.date));
 
-function TransactionItem({
-  transaction,
-  onDeleteTransaction,
-  onEditTransaction,
-}) {
   return (
-    <div className="transaction-item">
+    <article className="transaction-item">
       <div className="transaction-info">
         <h3>{transaction.title}</h3>
-
-        <p>
-          {transaction.category} • {transaction.date}
-        </p>
+        <p>{transaction.category || "Other"} · {formattedDate}</p>
       </div>
 
       <div className="transaction-actions">
         <span className={transaction.type}>
-          {transaction.type === "income" ? "+" : "-"}
-          {formatCurrency(transaction.amount)}
+          {transaction.type === "income" ? "+" : "−"}
+          {formatCurrency(Number(transaction.amount))}
         </span>
-
-        <button
-          onClick={() => onEditTransaction(transaction)}
-        >
+        <button type="button" className="edit-button" onClick={() => onEditTransaction(transaction)}>
           Edit
         </button>
-
-        <button
-          onClick={() => onDeleteTransaction(transaction._id)}
-        >
+        <button type="button" className="delete-button" onClick={() => onDeleteTransaction(transaction._id)}>
           Delete
         </button>
       </div>
-    </div>
-  )
+    </article>
+  );
 }
 
-export default TransactionItem
+export default TransactionItem;
