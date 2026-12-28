@@ -7,6 +7,7 @@ import TransactionFilters from './components/TransactionFilters'
 import TransactionList from './components/TransactionList'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import ProtectedRoute from "./components/ProtectedRoute";
 import './App.css'
 
 function Dashboard() {
@@ -103,7 +104,7 @@ function App() {
       <Route path="/" element={<Register/>} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/dashboard" element={<ProtectedRoute>  <Dashboard /> </ProtectedRoute>} />
     </Routes>
   )
 }
