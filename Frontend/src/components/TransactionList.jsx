@@ -2,7 +2,7 @@
 import TransactionItem from './TransactionItem'
 import './TransactionList.css'
 
-function TransactionList({ transactions, onDeleteTransaction }) {
+function TransactionList({ transactions, onDeleteTransaction, onEditTransaction, }) {
   return (
     <div className="transaction-list">
       <h2>Transactions</h2>
@@ -15,6 +15,7 @@ function TransactionList({ transactions, onDeleteTransaction }) {
             key={transaction.id}
             transaction={transaction}
             onDeleteTransaction={onDeleteTransaction}
+            onEditTransaction={onEditTransaction}
           />
         ))
       )}

@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleRegister = async (event) => {
     event.preventDefault();
@@ -32,13 +33,13 @@ function Register() {
         return;
       }
       
-      const navigate = useNavigate();
+      
       alert("Registration successful!");
       navigate("/login");
 
     } catch (error) {
       console.error("Registration failed:", error);
-      alert("Unable to connect to server");
+      alert("error.message");
     }
   };
 return (

@@ -26,6 +26,15 @@ const transactionSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    category: {
+       type: String,
+       default: "Other",
+    },
+ 
+     date: {
+        type: Date,
+        default: Date.now,
+    },
   },
   {
     timestamps: true,

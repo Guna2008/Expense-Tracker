@@ -1,6 +1,5 @@
 
-import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { useState, useEffect  } from 'react'
 import Summary from './components/Summary'
 import TransactionForm from './components/TransactionForm'
 import TransactionFilters from './components/TransactionFilters'
@@ -10,33 +9,94 @@ import Register from './pages/Register'
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import PublicRoute from './components/PublicRoute'
+import { apiRequest } from "./utils/api";
 import './App.css'
 
 function Dashboard() {
 
-  const [transactions, setTransactions] = useState([])
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState("all")
   const [categoryFilter, setCategoryFilter] = useState("all")
   const [sortOrder, setSortOrder] = useState("newest")
+  const [editingTransaction, setEditingTransaction] = useState(null);
 
-  const handleAddTransaction = (transaction) => {
-    const newTransaction = {
-      ...transaction,
-      id: crypto.randomUUID()
+  useEffect(() => {
+  const fetchTransactions = async () => {
+    try {
+      const data = await apiRequest("/transactions");
+
+      setTransactions(data);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    setTransactions(prevTransactions => [
+  fetchTransactions();
+}, []);
+
+const handleEditTransaction = (transaction) => {
+  setEditingTransaction(transaction);
+};
+
+const handleUpdateTransaction = async (id, updatedData) => {
+  try {
+    const updatedTransaction = await apiRequest(
+      `/transactions/${id}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(updatedData),
+      }
+    );
+
+    setTransactions((prevTransactions) =>
+      prevTransactions.map((transaction) =>
+        transaction._id === id
+          ? updatedTransaction
+          : transaction
+      )
+    );
+
+    setEditingTransaction(null);
+  } catch (error) {
+    setError(error.message);
+    throw error;
+  }
+};
+
+ const handleAddTransaction = async (transaction) => {
+  try {
+    const newTransaction = await apiRequest("/transactions", {
+      method: "POST",
+      body: JSON.stringify(transaction),
+    });
+
+    setTransactions((prevTransactions) => [
       newTransaction,
-      ...prevTransactions
-    ])
+      ...prevTransactions,
+    ]);
+  } catch (error) {
+    setError(error.message);
   }
+};
 
-  const handleDeleteTransaction = (id) => {
-    setTransactions(prevTransactions =>
-      prevTransactions.filter(transaction => transaction.id !== id)
-    )
+  const handleDeleteTransaction = async (id) => {
+  try {
+    await apiRequest(`/transactions/${id}`, {
+      method: "DELETE",
+    });
+
+    setTransactions((prevTransactions) =>
+      prevTransactions.filter((transaction) => transaction._id !== id)
+    );
+  } catch (error) {
+    setError(error.message);
   }
+};
 
   const filteredTransactions = transactions
     .filter(transaction => {
@@ -84,10 +144,16 @@ function Dashboard() {
       </header>
 
       <main>
+        {loading && <p>Loading transactions...</p>}
+
+        {error && <p className="error-message">{error}</p>}
         <Summary transactions={transactions} />
 
         <TransactionForm
           onAddTransaction={handleAddTransaction}
+          onUpdateTransaction={handleUpdateTransaction}
+          editingTransaction={editingTransaction}
+          onCancelEdit={() => setEditingTransaction(null)}
         />
 
         <TransactionFilters
@@ -104,6 +170,7 @@ function Dashboard() {
         <TransactionList
           transactions={filteredTransactions}
           onDeleteTransaction={handleDeleteTransaction}
+          onEditTransaction={handleEditTransaction}
         />
       </main>
     </div>

@@ -1,39 +1,37 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './TransactionForm.css'
 
-function TransactionForm({ onAddTransaction }) {
-
-  
+function TransactionForm({
+  onAddTransaction,
+  onUpdateTransaction,
+  editingTransaction,
+  onCancelEdit,
+}) {
   const [title, setTitle] = useState("")
   const [amount, setAmount] = useState("")
   const [type, setType] = useState("income")
   const [category, setCategory] = useState("Other")
-  const [date, setDate] = useState(
-    new Date().toISOString().split("T")[0]
-  )
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
+const [messageType, setMessageType] = useState("");
+  const [date, setDate] = useState(new Date().toISOString().split("T")[0])
 
-  
-  const handleSubmit = (event) => {
-    event.preventDefault()
-
-    if (!title.trim() || !amount || Number(amount) <= 0) {
-      alert("Please enter a valid title and amount")
-      return
+  useEffect(() => {
+    if (editingTransaction) {
+      setTitle(editingTransaction.title)
+      setAmount(String(editingTransaction.amount))
+      setType(editingTransaction.type)
+      setCategory(editingTransaction.category || "Other")
+      setDate(
+        editingTransaction.date
+          ? editingTransaction.date.split("T")[0]
+          : new Date().toISOString().split("T")[0]
+      )
     }
+  }, [editingTransaction])
 
-    const transaction = {
-      title: title.trim(),
-      amount: Number(amount),
-      type,
-      category,
-      date
-    }
-
-    
-    onAddTransaction(transaction)
-
-    
+  const resetForm = () => {
     setTitle("")
     setAmount("")
     setType("income")
@@ -41,13 +39,68 @@ function TransactionForm({ onAddTransaction }) {
     setDate(new Date().toISOString().split("T")[0])
   }
 
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setMessage("");
+  setMessageType("");
+
+  if (!title.trim() || Number(amount) <= 0) {
+    setMessage("Please enter a valid title and amount.");
+    setMessageType("error");
+    return;
+  }
+
+  const transaction = {
+    title: title.trim(),
+    amount: Number(amount),
+    type,
+    category,
+    date,
+  };
+
+  setIsSubmitting(true);
+
+  try {
+    if (editingTransaction) {
+      await onUpdateTransaction(editingTransaction._id, transaction);
+      setMessage("Transaction updated successfully!");
+    } else {
+      await onAddTransaction(transaction);
+      setMessage("Transaction added successfully!");
+    }
+
+    setMessageType("success");
+
+    setTitle("");
+    setAmount("");
+    setType("expense");
+    setCategory("Other");
+    setDate(new Date().toISOString().split("T")[0]);
+  } catch (error) {
+    setMessage(error.message || "Something went wrong.");
+    setMessageType("error");
+  } finally {
+    setIsSubmitting(false);
+  }
+ };
+
   return (
     <form
       className="transaction-form"
       onSubmit={handleSubmit}
     >
+      {message && (
+         <p className={`form-message ${messageType}`}>
+           {message}
+         </p>
+      )} 
 
-      <h2>Add Transaction</h2>
+      <h2>
+        {editingTransaction
+          ? "Edit Transaction"
+          : "Add Transaction"}
+      </h2>
 
       <input
         type="text"
@@ -97,11 +150,27 @@ function TransactionForm({ onAddTransaction }) {
         required
       />
 
-      <button type="submit">
-        Add Transaction
+      <button type="submit" disabled={isSubmitting}>
+         {isSubmitting
+            ? "Saving..."
+            : editingTransaction
+              ? "Save Changes"
+              : "Add Transaction"}
       </button>
 
+      {editingTransaction && (
+        <button
+          type="button"
+          onClick={() => {
+            resetForm()
+            onCancelEdit()
+          }}
+        >
+          Cancel Edit
+        </button>
+      )}
     </form>
+    
   )
 }
 

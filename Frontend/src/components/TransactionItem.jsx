@@ -2,11 +2,16 @@
 import formatCurrency from '../utils/formatCurrency'
 import './TransactionItem.css'
 
-function TransactionItem({ transaction, onDeleteTransaction }) {
+function TransactionItem({
+  transaction,
+  onDeleteTransaction,
+  onEditTransaction,
+}) {
   return (
     <div className="transaction-item">
       <div className="transaction-info">
         <h3>{transaction.title}</h3>
+
         <p>
           {transaction.category} • {transaction.date}
         </p>
@@ -19,7 +24,13 @@ function TransactionItem({ transaction, onDeleteTransaction }) {
         </span>
 
         <button
-          onClick={() => onDeleteTransaction(transaction.id)}
+          onClick={() => onEditTransaction(transaction)}
+        >
+          Edit
+        </button>
+
+        <button
+          onClick={() => onDeleteTransaction(transaction._id)}
         >
           Delete
         </button>
