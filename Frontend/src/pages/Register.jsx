@@ -31,9 +31,10 @@ function Register() {
         alert(data.message);
         return;
       }
-
+      
+      const navigate = useNavigate();
       alert("Registration successful!");
-      console.log(data);
+      navigate("/login");
 
     } catch (error) {
       console.error("Registration failed:", error);

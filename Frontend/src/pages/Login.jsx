@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = async (event) => {
     event.preventDefault();
@@ -31,8 +32,9 @@ function Login() {
         return;
       }
 
+      localStorage.setItem("token", data.token);
       alert("Login successful!");
-      console.log(data);
+       navigate("/dashboard");
 
     } catch (error) {
       console.error("Login failed:", error);
